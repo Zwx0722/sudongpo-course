@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苏东坡的一生 - 数据里的故事</title>
+    <link rel="stylesheet" href="css/style.css?v=4">
+    <!-- 引入ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!-- 引入Leaflet地图 -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- 首页/导航 -->
+    <header class="main-header">
+        <nav>
+            <div class="logo">📖 苏东坡的一生</div>
+            <ul class="nav-links">
+                <li><a href="#timeline">时间轴</a></li>
+                <li><a href="#map">足迹地图</a></li>
+                <li><a href="#works">作品统计</a></li>
+                <li><a href="#friends">朋友圈</a></li>
+                <li><a href="#food">美食故事</a></li>
+                <li><a href="#quiz">小测验</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主页横幅 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-main">
+                <div class="hero-image">
+                    <img src="images/苏轼图片.jpeg" alt="苏轼画像">
+                </div>
+                <div class="hero-text">
+                    <h1>用数据读懂苏东坡</h1>
+                    <p class="subtitle">1037-1101 · 64年人生 · 4000+作品 · 数万里行程</p>
+                    <p class="intro">
+                        苏轼，字子瞻，号东坡居士，北宋文学家、书画家、美食家。<br>
+                        让我们通过数据，走进这位"千古第一文人"的传奇人生。
+                    </p>
+                    <a href="#timeline" class="btn-start">开始探索 →</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-decoration">
+            <div class="scroll-hint">向下滚动</div>
+        </div>
+    </section>
+
+    <!-- 模块1：时间轴 -->
+    <section class="module timeline-module" id="timeline">
+        <div class="module-header">
+            <h2>⏳ 时间穿梭机</h2>
+            <p class="module-desc">点击时间点，了解苏东坡人生中的重要时刻</p>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            <div class="timeline-events" id="timeline-events">
+                <!-- JS动态生成 -->
+            </div>
+        </div>
+        <div class="timeline-detail" id="timeline-detail">
+            <div class="detail-card">
+                <div class="detail-close" onclick="closeTimelineDetail()">×</div>
+                <div class="detail-content">
+                    <h3 id="detail-title"></h3>
+                    <p class="detail-age" id="detail-age"></p>
+                    <p class="detail-text" id="detail-text"></p>
+                    <div class="detail-poem" id="detail-poem"></div>
+                </div>
+            </div>
+        </div>
+        <!-- 职位变迁折线图 -->
+        <div class="career-section">
+            <h3>📈 职位变迁图</h3>
+            <p class="career-desc">高低起伏，如心电图般的人生轨迹。高点是翰林学士，低点是贬谪黄州...</p>
+            <div id="career-chart" class="career-chart"></div>
+        </div>
+    </section>
+
+    <!-- 模块2：足迹地图 -->
+    <section class="module map-module" id="map">
+        <div class="module-header">
+            <h2>🗺️ 苏东坡的足迹</h2>
+            <p class="module-desc">一生行走了约<strong>30,000里</strong>，相当于绕地球赤道0.4圈！</p>
+        </div>
+        <p class="map-tip">💡 小贴士：点击地图上的彩色圆点，查看苏东坡在该地的故事、作品或人生片段～</p>
+        <div class="map-stats">
+            <div class="stat-item">
+                <span class="stat-number" id="total-distance">30,000</span>
+                <span class="stat-label">里</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="total-places">15</span>
+                <span class="stat-label">主要居留地</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="total-provinces">8</span>
+                <span class="stat-label">省份</span>
+            </div>
+        </div>
+        <div id="main-map"></div>
+        <div class="map-legend">
+            <span class="legend-item"><span class="dot birth"></span> 出生地</span>
+            <span class="legend-item"><span class="dot work"></span> 任职地</span>
+            <span class="legend-item"><span class="dot exile"></span> 贬谪地</span>
+            <span class="legend-item"><span class="dot death"></span> 终老地</span>
+        </div>
+    </section>
+
+    <!-- 模块3：作品统计 -->
+    <section class="module works-module" id="works">
+        <div class="module-header">
+            <h2>📝 作品宝库</h2>
+            <p class="module-desc">一生创作诗词文章超过<strong>4000篇</strong></p>
+        </div>
+        <div class="works-grid">
+            <div class="works-overview">
+                <div id="works-pie-chart" class="chart-container"></div>
+            </div>
+            <div class="works-timeline">
+                <h3>不同时期的创作量</h3>
+                <div id="works-bar-chart" class="chart-container"></div>
+            </div>
+        </div>
+        <div class="famous-works">
+            <h3>🌟 传世名作</h3>
+            <div class="works-cards" id="famous-works-cards">
+                <!-- JS动态生成 -->
+            </div>
+        </div>
+        <!-- 诗词高频词云 -->
+        <div class="wordcloud-section">
+            <h3>☁️ 诗词高频词云</h3>
+            <p class="wordcloud-tip">💡 苏轼最爱写的词不是"悲伤"，而是"归去"、"月"、"酒"！点击词云中的词，看看相关名句～</p>
+            <div id="wordcloud-container"></div>
+        </div>
+    </section>
+
+    <!-- 模块4：朋友圈 -->
+    <section class="module friends-module" id="friends">
+        <div class="module-header">
+            <h2>👥 苏东坡的朋友圈</h2>
+            <p class="module-desc">交游广阔，上至宰相、下至百姓，还有僧人、道士...</p>
+        </div>
+        <div class="friends-container">
+            <div class="friends-chart" id="friends-chart"></div>
+            <div class="friends-list">
+                <h3>重要好友</h3>
+                <div class="friend-cards" id="friend-cards">
+                    <!-- JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模块5：美食故事 -->
+    <section class="module food-module" id="food">
+        <div class="module-header">
+            <h2>🍜 吃货东坡</h2>
+            <p class="module-desc">被贬到哪，就发明美食到哪！</p>
+        </div>
+        <div class="food-grid" id="food-grid">
+            <!-- JS动态生成 -->
+        </div>
+        <div class="food-quote">
+            <blockquote>
+                "自笑平生为口忙，老来事业转荒唐。"<br>
+                <cite>—— 苏轼《初到黄州》</cite>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- 模块6：小测验 -->
+    <section class="module quiz-module" id="quiz">
+        <div class="module-header">
+            <h2>🎓 你了解苏东坡了吗？</h2>
+            <p class="module-desc">来测试一下吧！</p>
+        </div>
+        <div class="quiz-container" id="quiz-container">
+            <div class="quiz-progress">
+                <span id="quiz-progress-text">第 1 题 / 共 10 题</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div class="quiz-question" id="quiz-question">
+                <!-- JS动态生成 -->
+            </div>
+            <div class="quiz-options" id="quiz-options">
+                <!-- JS动态生成 -->
+            </div>
+            <div class="quiz-result" id="quiz-result" style="display: none;">
+                <h3 id="result-title"></h3>
+                <p id="result-score"></p>
+                <p id="result-message"></p>
+                <button onclick="restartQuiz()" class="btn-restart">再来一次</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>苏东坡的一生 | 数据可视化交互课程</p>
+            <p class="footer-note">数据来源：《苏轼年谱》《苏轼全集》《宋史》等学术文献</p>
+            <p class="footer-links">
+                <a href="https://zh.wikipedia.org/wiki/苏轼" target="_blank">维基百科</a> |
+                <a href="https://baike.baidu.com/item/苏轼" target="_blank">百度百科</a> |
+                <a href="https://www.gushiwen.cn/authorv_3b99a16ff2dd.aspx" target="_blank">古诗文网</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="data/sudongpo-data.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/works.js"></script>
+    <script src="js/wordcloud.js"></script>
+    <script src="js/friends.js"></script>
+    <script src="js/food.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
